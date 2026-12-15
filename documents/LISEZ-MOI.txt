@@ -1,0 +1,2 @@
+Dépose ici les documents à télécharger (PDF, rapport ZAP, CV en PDF…),
+puis ajoute-les dans donnees.js, dans la liste « documents » de la réalisation.

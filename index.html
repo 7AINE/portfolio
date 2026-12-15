@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathis Giraud Vincelot – Portfolio BTS SIO SLAM</title>
+  <meta name="description" content="Portfolio de Mathis Giraud Vincelot, étudiant en BTS SIO option SLAM : parcours, réalisations professionnelles, stages et compétences.">
+  <meta property="og:title" content="Mathis Giraud Vincelot – Portfolio BTS SIO SLAM">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+  <link rel="preload" href="polices/ahn-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu" onclick="document.getElementById('contenu').focus(); return false;">Aller au contenu</a>
+  <header class="entete">
+    <div class="cadre entete-interieur">
+      <a class="marque" href="#/">
+        <span class="marque-nom" data-nom>Mathis Giraud Vincelot</span>
+        <span class="marque-titre" data-session>BTS SIO SLAM</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="menu">
+          <li><a href="#/" data-page="accueil">Accueil</a></li>
+          <li><a href="#/bts-sio" data-page="bts-sio">BTS SIO</a></li>
+          <li><a href="#/cv" data-page="cv">CV</a></li>
+          <li><a href="#/projets" data-page="projets">Projets</a></li>
+          <li><a href="#/stages" data-page="stages">Stages</a></li>
+          <li><a href="#/competences" data-page="competences">Compétences</a></li>
+          <li><a href="#/developpement-pro" data-page="developpement-pro">Dév. pro</a></li>
+          <li><a href="#/contact" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <div id="app">
+      <noscript><div class="cadre page"><p>Ce portfolio a besoin de JavaScript pour s'afficher.</p></div></noscript>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="cadre pied-interieur" id="pied"></div>
+  </footer>
+
+  <dialog class="visionneuse" id="visionneuse" aria-label="Image agrandie">
+    <form method="dialog"><button class="bouton bouton-clair" autofocus>Fermer</button></form>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
+
+  <script src="donnees.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

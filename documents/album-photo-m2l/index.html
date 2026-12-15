@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Documentation technique ��� Album photo M2L</title>
+  
+  <link rel="stylesheet" href="../doc.css" />
+</head>
+<body>
+<main class="doc">
+<a class="retour-portfolio" href="../../index.html#/projets">← Retour au portfolio</a>
+
+<h1 id="documentation-technique-album-photo-m2l">Documentation technique
+— Album Photo M2L</h1>
+<p><strong>Formation :</strong> BTS SIO — Option SLAM, 2ᵉ année<br />
+<strong>Étudiant :</strong> GIRAUD VINCELOT Mathis<br />
+<strong>Année scolaire :</strong> 2026-2027</p>
+<h2 id="présentation-du-projet">1. Présentation du projet</h2>
+<p>Dans le cadre du BTS SIO SLAM, j’ai développé un album photo en ligne
+destiné aux associations sportives de la Maison des Ligues de Lorraine
+(M2L).</p>
+<p>Le site permet aux visiteurs de consulter des photos classées par
+albums sportifs ainsi que leurs commentaires. Les utilisateurs connectés
+peuvent publier des photos, écrire des commentaires et demander la
+suppression de leurs propres publications. Les administrateurs peuvent
+gérer les albums et modérer les contenus.</p>
+<p>Les captures ci-dessous présentent les interfaces de l’application
+<strong>selon le type d’utilisateur</strong> : visiteur, membre ou
+administrateur.</p>
+<h2 id="choix-techniques">2. Choix techniques</h2>
+<ul>
+<li><strong>PHP 8</strong> : traitement des demandes, formulaires et
+authentification.</li>
+<li><strong>HTML5 / CSS3</strong> : structure, mise en page et galerie
+responsive.</li>
+<li><strong>MySQL</strong> : stockage des utilisateurs, albums, photos
+et commentaires.</li>
+<li><strong>PDO</strong> : accès à la base et requêtes préparées.</li>
+<li><strong>Sessions PHP</strong> : conservation de l’authentification
+entre les pages.</li>
+<li><strong>Architecture MVC</strong> : séparation du traitement, des
+données et de l’affichage.</li>
+</ul>
+<h3 id="architecture-mvc">2.1. Architecture MVC</h3>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 19%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Composant</th>
+<th>Emplacement</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modèles</td>
+<td><code>app/models/</code></td>
+<td>Requêtes SQL et accès aux tables.</td>
+</tr>
+<tr class="even">
+<td>Contrôleurs</td>
+<td><code>app/controllers/</code></td>
+<td>Validation des données, contrôles d’accès et appels aux
+modèles.</td>
+</tr>
+<tr class="odd">
+<td>Vues</td>
+<td><code>app/views/</code></td>
+<td>Pages HTML/PHP, formulaires et affichage des données.</td>
+</tr>
+<tr class="even">
+<td>Routeur</td>
+<td><code>public/index.php</code></td>
+<td>Point d’entrée unique qui associe les actions aux contrôleurs.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="base-de-données">3. Base de données</h2>
+<p>La base repose sur quatre tables :</p>
+<ul>
+<li><code>utilisateur</code> : informations des comptes et rôle
+(<code>membre</code> ou <code>admin</code>).</li>
+<li><code>page</code> : albums sportifs, avec titre et description.</li>
+<li><code>photo</code> : fichier image, légende, auteur, album et état
+de suppression.</li>
+<li><code>commentaire</code> : texte, auteur, photo concernée et état de
+suppression.</li>
+</ul>
+<p>Chaque photo est associée à une seule page et à un utilisateur.
+Chaque commentaire concerne une seule photo et possède un auteur.</p>
+<p>Les relations et cardinalités figurent dans le MCD et le MLD
+ci-dessous. Le script de création est disponible dans
+<code>sql/album_photo_m2l.sql</code> dans le projet principal.</p>
+<figure>
+<img src="captures/MCD_album_photo_M2L.jpg" alt="MCD" />
+<figcaption aria-hidden="true">MCD</figcaption>
+</figure>
+<p><strong>MCD — Modèle conceptuel de données.</strong></p>
+<figure>
+<img src="captures/MLD_album_photo_M2L.jpg" alt="MLD" />
+<figcaption aria-hidden="true">MLD</figcaption>
+</figure>
+<p><strong>MLD — Modèle logique de données.</strong></p>
+<h2 id="gestion-des-rôles">4. Gestion des rôles</h2>
+<p>Trois situations d’accès sont prévues : <strong>visiteur non
+connecté</strong>, <strong>membre connecté</strong> et
+<strong>administrateur connecté</strong>. Le visiteur n’est pas un rôle
+enregistré dans MySQL.</p>
+<table>
+<colgroup>
+<col style="width: 61%" />
+<col style="width: 10%" />
+<col style="width: 8%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonctionnalité</th>
+<th style="text-align: center;">Visiteur</th>
+<th style="text-align: center;">Membre</th>
+<th style="text-align: center;">Administrateur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Consulter les albums et photos actifs</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: center;">Oui</td>
+</tr>
+<tr class="even">
+<td>Lire les commentaires actifs</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: center;">Oui</td>
+</tr>
+<tr class="odd">
+<td>S’inscrire et se connecter</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td>Ajouter des photos et commentaires</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: center;">Oui</td>
+</tr>
+<tr class="odd">
+<td>Demander la suppression de ses publications</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: center;">Oui</td>
+<td style="text-align: center;">Oui*</td>
+</tr>
+<tr class="even">
+<td>Voir les publications en cours de suppression</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: center;">Oui</td>
+</tr>
+<tr class="odd">
+<td>Supprimer immédiatement les publications</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: center;">Oui</td>
+</tr>
+<tr class="even">
+<td>Créer, modifier et supprimer des albums vides</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: center;">Non</td>
+<td style="text-align: center;">Oui</td>
+</tr>
+</tbody>
+</table>
+<p><em>L’administrateur dispose de la suppression immédiate, sans
+attendre 15 jours.</em></p>
+<h2 id="captures-décran-de-lapplication">5. Captures d’écran de
+l’application</h2>
+<p>Les captures suivantes illustrent <strong>l’interface telle qu’elle
+apparaît dans le projet</strong>. Elles présentent les différences
+visibles entre les profils ; les contrôles d’autorisation doivent aussi
+être vérifiés dans les contrôleurs PHP.</p>
+<h3 id="visiteur-galerie-et-albums-publics">5.1. Visiteur — Galerie et
+albums publics</h3>
+<figure>
+<img src="captures/01_galerie_publique.jpg"
+alt="Galerie publique et onglets des albums sportifs" />
+<figcaption aria-hidden="true">Galerie publique et onglets des albums
+sportifs</figcaption>
+</figure>
+<p><strong>Figure 1 — Galerie publique.</strong> Le visiteur peut
+choisir un album (Football, Basketball, Hockey sur glace) grâce aux
+onglets. Les photos apparaissent sous forme de cartes de taille
+homogène, avec légende, auteur et lien vers le détail.</p>
+<h3 id="visiteur-connexion">5.2. Visiteur — Connexion</h3>
+<figure>
+<img src="captures/02_connexion.jpg" alt="Formulaire de connexion" />
+<figcaption aria-hidden="true">Formulaire de connexion</figcaption>
+</figure>
+<p><strong>Figure 2 — Connexion.</strong> Un utilisateur existant
+renseigne son pseudo ou adresse e-mail et son mot de passe pour accéder
+aux fonctions réservées aux comptes connectés.</p>
+<h3 id="visiteur-inscription">5.3. Visiteur — Inscription</h3>
+<figure>
+<img src="captures/03_inscription.jpg" alt="Formulaire d’inscription" />
+<figcaption aria-hidden="true">Formulaire d’inscription</figcaption>
+</figure>
+<p><strong>Figure 3 — Inscription.</strong> Le formulaire permet de
+créer un compte avec nom, prénom, pseudo, adresse e-mail et mot de
+passe. Un nouveau compte reçoit normalement le rôle
+<code>membre</code>.</p>
+<h3 id="visiteur-détail-dune-photo-et-lecture-des-commentaires">5.4.
+Visiteur — Détail d’une photo et lecture des commentaires</h3>
+<figure>
+<img src="captures/04_detail_photo_visiteur.jpg"
+alt="Détail public d’une photo avec un commentaire" />
+<figcaption aria-hidden="true">Détail public d’une photo avec un
+commentaire</figcaption>
+</figure>
+<p><strong>Figure 4 — Détail d’une photo en mode visiteur.</strong> La
+photo, sa légende, son album et son auteur sont visibles. Les
+commentaires sont publics, mais le visiteur est invité à se connecter
+pour en écrire un.</p>
+<h3 id="membre-connecté-publication-et-suppression-différée">5.5. Membre
+connecté — Publication et suppression différée</h3>
+<figure>
+<img src="captures/05_detail_photo_membre.jpg"
+alt="Détail d’une photo vu par un membre connecté" />
+<figcaption aria-hidden="true">Détail d’une photo vu par un membre
+connecté</figcaption>
+</figure>
+<p><strong>Figure 5 — Vue membre.</strong> Le membre connecté peut
+rédiger un commentaire. Lorsqu’il consulte sa propre photo, il voit le
+bouton <strong>« Demander la suppression »</strong>. Cette action
+déclenche une période d’attente avant la suppression définitive.</p>
+<h3 id="administrateur-photo-en-attente-de-suppression">5.6.
+Administrateur — Photo en attente de suppression</h3>
+<figure>
+<img src="captures/06_photo_attente_admin.jpg"
+alt="Photo en attente de suppression visible par l’administrateur" />
+<figcaption aria-hidden="true">Photo en attente de suppression visible
+par l’administrateur</figcaption>
+</figure>
+<p><strong>Figure 6 — Modération d’une photo archivée.</strong>
+L’administrateur peut encore voir une photo marquée <strong>« En cours
+de suppression »</strong> et dispose du bouton <strong>« Supprimer
+définitivement »</strong>.</p>
+<h3 id="administrateur-photo-et-gestion-des-commentaires">5.7.
+Administrateur — Photo et gestion des commentaires</h3>
+<figure>
+<img src="captures/07_detail_commentaires_admin.jpg"
+alt="Détail d’une photo et commandes de modération" />
+<figcaption aria-hidden="true">Détail d’une photo et commandes de
+modération</figcaption>
+</figure>
+<p><strong>Figure 7 — Gestion du contenu en tant
+qu’administrateur.</strong> L’administrateur peut supprimer
+immédiatement une photo et modérer les commentaires. Le formulaire
+d’ajout de commentaire reste disponible lorsqu’il est connecté.</p>
+<h3 id="administrateur-gestion-des-albums">5.8. Administrateur — Gestion
+des albums</h3>
+<figure>
+<img src="captures/08_administration_albums.jpg"
+alt="Administration avec création et gestion des albums" />
+<figcaption aria-hidden="true">Administration avec création et gestion
+des albums</figcaption>
+</figure>
+<p><strong>Figure 8 — Espace Administration.</strong> Un administrateur
+peut créer un album sportif en indiquant un titre et une description,
+puis retrouver les boutons <strong>« Modifier »</strong> et <strong>«
+Supprimer »</strong> dans la liste des albums existants. La suppression
+d’un album est limitée aux albums vides.</p>
+<h3 id="utilisateur-connecté-ajout-dune-photo">5.9. Utilisateur connecté
+— Ajout d’une photo</h3>
+<figure>
+<img src="captures/09_ajout_photo.jpg"
+alt="Formulaire d’ajout d’une photo" />
+<figcaption aria-hidden="true">Formulaire d’ajout d’une
+photo</figcaption>
+</figure>
+<p><strong>Figure 9 — Publication d’une photo.</strong> Le membre ou
+l’administrateur choisit un album, saisit une légende et sélectionne une
+image. L’interface indique les formats acceptés (JPG, PNG, WEBP) et la
+taille maximale (5 Mo).</p>
+<h2 id="cybersécurité-mise-en-place">6. Cybersécurité mise en place</h2>
+<h3 id="injections-sql">6.1. Injections SQL</h3>
+<p>Les accès à la base avec des valeurs fournies par l’utilisateur
+utilisent des <strong>requêtes préparées PDO</strong> et des paramètres
+(<code>:id</code>, <code>:titre</code>, etc.). Les données ne sont pas
+concaténées directement dans le SQL.</p>
+<h3 id="xss-cross-site-scripting">6.2. XSS (Cross-Site Scripting)</h3>
+<p>Les données pouvant être saisies par les utilisateurs (pseudo,
+légendes, commentaires, titres d’albums) sont échappées <strong>au
+moment de leur affichage HTML</strong>, notamment via la fonction
+<code>e()</code> utilisant <code>htmlspecialchars()</code>.</p>
+<h3 id="authentification-et-droits">6.3. Authentification et droits</h3>
+<p>Les mots de passe sont hachés, les sessions PHP maintiennent la
+connexion et les contrôleurs vérifient les droits avant d’effectuer les
+actions réservées aux membres ou aux administrateurs. Un bouton caché
+dans la vue ne constitue pas à lui seul une protection.</p>
+<h3 id="envoi-des-images">6.4. Envoi des images</h3>
+<p>Les fichiers envoyés sont soumis à une vérification de format et de
+taille avant stockage. Les images sont conservées hors du répertoire
+public et servies par une action dédiée du site.</p>
+<h2 id="suppression-différée-et-modération">7. Suppression différée et
+modération</h2>
+<p>Lorsqu’un membre demande la suppression d’une de ses photos ou d’un
+de ses commentaires, son statut passe à <code>en_attente</code>, avec
+une date de demande de suppression. Le contenu n’est alors plus visible
+publiquement, mais reste consultable par un administrateur avec une
+mention spécifique.</p>
+<p>La durée prévue par le cahier des charges est <strong>15
+jours</strong> (ou <strong>2 minutes pendant les tests</strong>). La
+suppression définitive automatique nécessite l’exécution régulière du
+script de purge par une tâche planifiée : la présence du script seule ne
+garantit pas son exécution.</p>
+<p>Un administrateur peut, quant à lui, supprimer immédiatement un
+contenu. Supprimer définitivement une photo entraîne aussi la
+suppression de ses commentaires associés en base grâce à la relation SQL
+configurée.</p>
+<h2 id="fonctionnalités-supplémentaires">8. Fonctionnalités
+supplémentaires</h2>
+<ul>
+<li>Gestion des albums sportifs par un administrateur : création,
+modification, suppression des albums vides.</li>
+<li>Galerie responsive organisée en grille de trois colonnes sur
+ordinateur.</li>
+<li>Affichage d’un détail de photo et de ses commentaires.</li>
+<li>Interface de modération spécifique au rôle administrateur.</li>
+<li>Affichage distinct des contenus en attente de suppression pour
+l’administrateur.</li>
+</ul>
+<h2 id="tests-et-vérifications-à-présenter">9. Tests et vérifications à
+présenter</h2>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Visiter la galerie sans être connecté</td>
+<td>Les photos et commentaires actifs sont accessibles.</td>
+</tr>
+<tr class="even">
+<td>Tenter de publier sans être connecté</td>
+<td>L’action est refusée ou redirigée vers la connexion.</td>
+</tr>
+<tr class="odd">
+<td>Ajouter une photo en tant que membre</td>
+<td>La photo apparaît dans le bon album.</td>
+</tr>
+<tr class="even">
+<td>Demander la suppression de sa photo</td>
+<td>La photo disparaît du public et reste visible pour
+l’administrateur.</td>
+</tr>
+<tr class="odd">
+<td>Supprimer immédiatement en tant qu’administrateur</td>
+<td>Le contenu est retiré de la base.</td>
+</tr>
+<tr class="even">
+<td>Modifier un album en tant que membre</td>
+<td>La demande est refusée côté serveur.</td>
+</tr>
+<tr class="odd">
+<td>Supprimer un album contenant des photos</td>
+<td>La suppression est refusée.</td>
+</tr>
+<tr class="even">
+<td>Soumettre du texte HTML dans une légende ou un commentaire</td>
+<td>Le texte est échappé à l’affichage, sans exécution de script.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="conclusion">10. Conclusion</h2>
+<p>Ce projet m’a permis de travailler sur une application PHP utilisant
+une architecture MVC, des formulaires, l’authentification et des rôles,
+ainsi qu’une base MySQL relationnelle. Il m’a également permis de mettre
+en pratique les protections étudiées en BTS SIO, notamment contre les
+injections SQL et les failles XSS.</p>
+<p>La présentation des différentes vues montre comment l’interface et
+les actions disponibles évoluent selon que l’utilisateur est visiteur,
+membre ou administrateur.</p>
+<h2 id="annexe-plan-de-tests">Annexe — Plan de tests</h2>
+<p>✅ test réalisé et validé · ⬜ test restant à réaliser</p>
+<ul>
+<li>✅ 1. Importation SQL sans erreur dans phpMyAdmin.</li>
+<li>✅ 2. Page d’accueil affichée avec les albums Football et
+Basketball.</li>
+<li>✅ 3. Changement d’album : une seule page à la fois.</li>
+<li>✅ 4. Inscription d’un membre avec un mot de passe de 10 caractères
+minimum.</li>
+<li>✅ 5. Connexion / déconnexion.</li>
+<li>✅ 6. Mauvais mot de passe : refus.</li>
+<li>✅ 7. Publication d’une image JPG avec sa légende.</li>
+<li>✅ 8. Image PNG/WEBP correctement affichée.</li>
+<li>✅ 9. Fichier texte renommé en .jpg : refus.</li>
+<li>✅ 10. Image de plus de 5 Mo : refus.</li>
+<li>✅ 11. Visiteur : peut voir les photos et commentaires, mais pas
+ajouter.</li>
+<li>✅ 12. Membre : peut commenter une photo active.</li>
+<li>✅ 13. Membre : ne peut supprimer la photo d’un autre (403).</li>
+<li>✅ 14. Membre : ne peut supprimer le commentaire d’un autre
+(403).</li>
+<li>✅ 15. Suppression par membre : cachée du public, conservée en
+base.</li>
+<li>✅ 16. Administrateur : voit la mention « En cours de suppression
+».</li>
+<li>✅ 17. Administrateur : suppression définitive immédiate.</li>
+<li>⬜ 18. Suppression d’une photo : ses commentaires disparaissent via
+cascade.</li>
+<li>⬜ 19. Purge automatique : régler à 2 minutes, planifier le script,
+puis vérifier.</li>
+<li>✅ 20. Injection SQL : entrer <code>' OR '1'='1</code> dans
+l’identifiant de connexion ; aucun contournement.</li>
+<li>✅ 21. XSS : saisir
+<code>&lt;script&gt;alert(1)&lt;/script&gt;</code> en légende /
+commentaire ; le script ne s’exécute pas.</li>
+<li>✅ 22. Seul un administrateur peut accéder à l’administration et
+créer un album.</li>
+</ul>
+</main>
+</body>
+</html>

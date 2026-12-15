@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Documentation ��� Th��me Summer 2026</title>
+  
+  <link rel="stylesheet" href="../doc.css" />
+</head>
+<body>
+<main class="doc">
+<a class="retour-portfolio" href="../../index.html#/projets">← Retour au portfolio</a>
+
+<h1
+id="documentation-thème-summer-2026-de-la-page-daccueil">Documentation —
+Thème « Summer 2026 » de la page d’accueil</h1>
+<p><strong>Formation :</strong> BTS SIO — Option SLAM<br />
+<strong>Étudiant :</strong> GIRAUD VINCELOT Mathis<br />
+<strong>Cadre :</strong> stage de 1re année chez Alsymex, juin 2026</p>
+<h2 id="la-demande">1. La demande</h2>
+<p>Pour finaliser mon stage, après avoir rempli toutes les demandes de
+mon maître de stage, j’ai eu comme dernière mission de créer le thème
+estival de la page d’accueil de l’intranet pour l’été 2026. Chaque
+année, la page d’accueil change de thème selon la période : hiver, Noël,
+Pâques, Halloween, poisson d’avril, Saint-Valentin…</p>
+<p>L’idée que mon maître de stage m’a soumise est de recréer un «
+Popcorn Garage » à partir de la page d’accueil d’Alsymex : une image
+créée avec une IA, dans laquelle il a placé des références qui
+rappellent l’été.</p>
+<figure>
+<img src="01-fond-ete.jpg" alt="Illustration de fond du thème" />
+<figcaption aria-hidden="true">Illustration de fond du
+thème</figcaption>
+</figure>
+<p><strong>Figure 1 — L’image qui sert de fond au thème.</strong> On y
+trouve plein de petites références : Orangina et la musique de la
+Lambada, les cahiers de vacances, Camping Paradis, et bien d’autres.</p>
+<h2 id="le-fonctionnement-prévu">2. Le fonctionnement prévu</h2>
+<p>J’ai créé un thème <code>summer-2026</code> dans
+<code>assets/themes/summer-2026</code>.</p>
+<ul>
+<li>Quand un utilisateur clique sur une référence, une fenêtre (popup)
+apparaît et donne des informations sur cette référence, avec une petite
+image : par exemple sa date de sortie, qui l’a créée, son logo s’il y en
+a un.</li>
+<li>Certaines références lancent une musique : en cliquant sur Orangina,
+la Lambada se lance.</li>
+<li>Un petit easter egg est caché dans le décor : des boutons
+transparents font apparaître des cartes à collectionner qui représentent
+les membres de la DSI des différents sites d’Alsymex. Mon maître de
+stage, par exemple, est placé au niveau de la montagne parce qu’il fait
+beaucoup d’escalade.</li>
+</ul>
+<p>Le but de tout ça est d’animer la page d’accueil et d’offrir un
+environnement agréable à ses utilisateurs.</p>
+<h2 id="les-zones-cliquables">3. Les zones cliquables</h2>
+<figure>
+<img src="02-zones-cliquables.jpg" alt="Zones cliquables visibles" />
+<figcaption aria-hidden="true">Zones cliquables visibles</figcaption>
+</figure>
+<p><strong>Figure 2 — L’emplacement des références.</strong> Pour
+travailler, j’ai laissé les cadres des boutons visibles en rouge. Avec
+le CSS, je peux les rendre invisibles pour que personne ne sache qu’il y
+a des boutons cachés.</p>
+<figure>
+<img src="03-popup.jpg" alt="Popup en verre dépoli" />
+<figcaption aria-hidden="true">Popup en verre dépoli</figcaption>
+</figure>
+<p><strong>Figure 3 — La fenêtre d’information.</strong> Quand on clique
+sur une zone, une fenêtre en verre dépoli (<em>glassmorphism</em>)
+apparaît avec le titre et la description de la référence.</p>
+<h2 id="le-code">4. Le code</h2>
+<h3 id="les-zones-dans-la-vue-php">4.1. Les zones dans la vue PHP</h3>
+<p>Les zones ne s’affichent que si la fonctionnalité
+<code>hotspots</code> est activée dans la configuration du thème. Chaque
+zone porte ses informations dans des attributs <code>data-</code> :
+titre, description, image, son. Extrait (quelques zones sur une
+vingtaine) :</p>
+<pre class="php"><code>&lt;?php if (isset($theme[&#39;features&#39;][&#39;hotspots&#39;]) &amp;&amp; $theme[&#39;features&#39;][&#39;hotspots&#39;]): ?&gt;
+
+    &lt;!-- Zones cliquables Popcorn Garage --&gt;
+    &lt;div class=&quot;hotspot hotspot-car&quot;
+        data-title=&quot;Voiture du garage&quot;
+        data-description=&quot;Cette voiture représente l&#39;ambiance garage du thème Summer 2026.&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;hotspot hotspot-orangina&quot;
+        data-title=&quot;Orangina&quot;
+        data-description=&quot;L&#39;Orangina est une boisson consommée dans le thème Summer 2026.&quot;
+        data-sound=&quot;/assets/themes/summer-2026/sons/Lambada.mp3&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;hotspot hotspot-requin&quot;
+        data-title=&quot;Requin&quot;
+        data-description=&quot;Le requin est un animal marin présent dans le thème Summer 2026.&quot;
+        data-sound=&quot;/assets/themes/summer-2026/sons/Jaws.mp3&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Easter egg : cartes des membres de la DSI --&gt;
+    &lt;div class=&quot;hotspot hotspot-carte1&quot;
+        data-title=&quot;Carte pokemon&quot;
+        data-description=&quot;&quot;
+        data-img=&quot;assets/themes/summer-2026/images/carte-1.png&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Popup description --&gt;
+    &lt;div id=&quot;hotspot-popup&quot; class=&quot;hotspot-popup&quot;&gt;
+        &lt;button id=&quot;hotspot-close&quot; class=&quot;hotspot-close&quot;&gt;×&lt;/button&gt;
+        &lt;h2 id=&quot;hotspot-title&quot;&gt;&lt;/h2&gt;
+        &lt;img id=&quot;hotspot-image&quot; src=&quot;&quot; alt=&quot;&quot; /&gt;
+        &lt;p id=&quot;hotspot-description&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+&lt;?php endif; ?&gt;</code></pre>
+<h3 id="le-script-javascript">4.2. Le script JavaScript</h3>
+<p>Le script ajoute un écouteur de clic sur chaque zone. Au clic, il
+arrête la musique en cours, lance celle de la zone s’il y en a une, puis
+remplit et ouvre la fenêtre.</p>
+<pre class="javascript"><code>document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  const hotspots = document.querySelectorAll(&#39;.hotspot&#39;);
+  const popup = document.getElementById(&#39;hotspot-popup&#39;);
+  const popupTitle = document.getElementById(&#39;hotspot-title&#39;);
+  const popupImage = document.getElementById(&#39;hotspot-image&#39;);
+  const popupDescription = document.getElementById(&#39;hotspot-description&#39;);
+  const popupClose = document.getElementById(&#39;hotspot-close&#39;);
+  let currentAudio = null;
+
+  if (popup &amp;&amp; popupTitle &amp;&amp; popupDescription &amp;&amp; popupClose) {
+    hotspots.forEach(function (hotspot) {
+      hotspot.addEventListener(&#39;click&#39;, function () {
+        const sound = hotspot.dataset.sound;
+
+        if (sound) {
+          // Stopper l&#39;ancienne musique
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+          }
+          // Lancer la nouvelle
+          currentAudio = new Audio(sound);
+          currentAudio.play();
+        }
+
+        popupTitle.textContent = hotspot.dataset.title;
+        popupDescription.textContent = hotspot.dataset.description;
+
+        if (hotspot.dataset.img) {
+          popupImage.src = hotspot.dataset.img;
+          popupImage.style.display = &#39;block&#39;;
+        } else {
+          popupImage.style.display = &#39;none&#39;;
+        }
+        popup.classList.add(&#39;open&#39;);
+      });
+    });
+
+    popupClose.addEventListener(&#39;click&#39;, function () {
+      popup.classList.remove(&#39;open&#39;);
+    });
+  }
+});</code></pre>
+<p>Le texte est inséré avec <code>textContent</code> et non
+<code>innerHTML</code> : le contenu des attributs ne peut pas injecter
+de code HTML dans la page.</p>
+<h3 id="le-style-css">4.3. Le style CSS</h3>
+<p>Les zones sont placées sur l’image avec des positions et des tailles
+en pourcentages. La fenêtre utilise un fond semi-transparent et un flou
+d’arrière-plan pour l’effet de verre dépoli.</p>
+<pre class="css"><code>.hotspot {
+    position: fixed;
+    z-index: 1;
+    border: 2px solid red;              /* visible pendant le développement */
+    background: rgba(255, 0, 0, 0.25);
+    border-radius: 10%;
+}
+
+.hotspot-popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    color: white;
+    text-align: center;
+    padding: 36px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+.hotspot-popup.open { display: block; }
+
+/* Exemple de positionnement d&#39;une zone */
+.hotspot-orangina { top: 82%; left: 42%; width: 4%; height: 16%; }</code></pre>
+<p>En production, il suffit de remplacer la bordure et le fond de
+<code>.hotspot</code> par
+<code>border: none; background: transparent;</code> pour rendre les
+zones invisibles.</p>
+<h2 id="bilan">5. Bilan</h2>
+<p>Ce projet m’a permis de manipuler le DOM en JavaScript, de gérer des
+événements et des sons, et de positionner précisément des éléments sur
+une image en CSS. Le thème s’active et se désactive par la
+configuration, comme les autres thèmes saisonniers, sans toucher au
+reste du site.</p>
+</main>
+</body>
+</html>
