@@ -4,13 +4,13 @@ Site du portfolio (épreuve E5) en **HTML, CSS et JavaScript**, sans outil de co
 
 ## Les fichiers
 
-| Fichier | Rôle | À modifier ? |
-|---|---|---|
-| `donnees.js` | **Tout le contenu** : infos, CV, réalisations, stages | Oui |
-| `index.html` | Squelette de la page (menu, pied de page) | Rarement |
-| `style.css` | Apparence (couleurs dans `:root`, en haut du fichier) | Pour changer le style |
-| `app.js` | Fabrique les pages et le tableau des compétences | Non |
-| `images/`, `documents/` | Captures d'écran et fichiers à télécharger | Oui |
+| Fichier                 | Rôle                                                  | À modifier ?          |
+| ----------------------- | ----------------------------------------------------- | --------------------- |
+| `donnees.js`            | **Tout le contenu** : infos, CV, réalisations, stages | Oui                   |
+| `index.html`            | Squelette de la page (menu, pied de page)             | Rarement              |
+| `style.css`             | Apparence (couleurs dans `:root`, en haut du fichier) | Pour changer le style |
+| `app.js`                | Fabrique les pages et le tableau des compétences      | Non                   |
+| `images/`, `documents/` | Captures d'écran et fichiers à télécharger            | Oui                   |
 
 Les repères jaunes **« À compléter »** du site correspondent aux `AC("…")` de `donnees.js`.
 

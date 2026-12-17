@@ -7,7 +7,6 @@
 const AC = (texte) => `<mark class="a-completer">À compléter : ${texte}</mark>`;
 
 const DONNEES = {
-
   /* ---------- Informations générales ---------- */
   site: {
     nom: "Mathis Giraud Vincelot",
@@ -16,7 +15,7 @@ const DONNEES = {
     centre: AC("nom et ville de ton lycée"),
     // Ton adresse e-mail, coupée en deux pour limiter les robots. Laisse "" pour la masquer.
     email_utilisateur: "mathis.vincelot",
-    email_domaine: "gmail.com",
+    email_domaine: "mathis.vincelot@gmail.com",
     // Visible par tout le monde sur internet : laisse "" si tu préfères ne pas l'afficher.
     telephone: "",
     ville: "",
@@ -26,12 +25,13 @@ const DONNEES = {
     formulaire_contact: "",
     // Chemin de ton CV en PDF (dans documents/). Laisse "" s'il n'existe pas encore.
     cv_pdf: "",
-    mise_a_jour: "9 décembre 2026",
+    mise_a_jour: "17 décembre 2026",
   },
 
   /* ---------- Page d'accueil ---------- */
   accueil: {
-    accroche: "Je me forme au développement d'applications en BTS SIO, option SLAM.",
+    accroche:
+      "Je me forme au développement d'applications en BTS SIO, option SLAM.",
     texte: `
       <p>Ce portfolio retrace mon parcours de professionnalisation : mes réalisations
       en cours de formation et en stage, les compétences qu'elles m'ont permis de
@@ -49,43 +49,96 @@ const DONNEES = {
 
   /* ---------- Domaines techniques (classement de la page Projets) ---------- */
   domaines: [
-    { id: "developpement", intitule: "Développement d'applications", description: "Applications web et logicielles, de la conception aux tests." },
-    { id: "securite", intitule: "Sécurité des applications", description: "Analyse des vulnérabilités et correction du code." },
-    { id: "web", intitule: "Web et présence en ligne", description: "Sites web, contenus numériques et visibilité." },
-    { id: "gestion-parc", intitule: "Gestion de parc et support", description: "Inventaire du matériel et des logiciels, assistance aux utilisateurs." },
-    { id: "systemes-reseaux", intitule: "Systèmes, réseaux et sauvegardes", description: "Serveurs, stockage et continuité de service." },
+    {
+      id: "developpement",
+      intitule: "Développement d'applications",
+      description:
+        "Applications web et logicielles, de la conception aux tests.",
+    },
+    {
+      id: "securite",
+      intitule: "Sécurité des applications",
+      description: "Analyse des vulnérabilités et correction du code.",
+    },
+    {
+      id: "web",
+      intitule: "Web et présence en ligne",
+      description: "Sites web, contenus numériques et visibilité.",
+    },
+    {
+      id: "gestion-parc",
+      intitule: "Gestion de parc et support",
+      description:
+        "Inventaire du matériel et des logiciels, assistance aux utilisateurs.",
+    },
+    {
+      id: "systemes-reseaux",
+      intitule: "Systèmes, réseaux et sauvegardes",
+      description: "Serveurs, stockage et continuité de service.",
+    },
   ],
 
   /* ---------- Compétences du bloc 1 (liste FIXE : ne change pas les « id ») ---------- */
   competences: [
-    { id: "patrimoine", intitule: "Gérer le patrimoine informatique", details: [
-      "Recenser et identifier les ressources numériques",
-      "Exploiter des référentiels, normes et standards adoptés par le prestataire informatique",
-      "Mettre en place et vérifier les niveaux d'habilitation associés à un service",
-      "Vérifier les conditions de la continuité d'un service informatique",
-      "Gérer des sauvegardes",
-      "Vérifier le respect des règles d'utilisation des ressources numériques" ] },
-    { id: "incidents", intitule: "Répondre aux incidents et aux demandes d'assistance et d'évolution", details: [
-      "Collecter, suivre et orienter des demandes",
-      "Traiter des demandes concernant les services réseau et système, applicatifs",
-      "Traiter des demandes concernant les applications" ] },
-    { id: "presence-en-ligne", intitule: "Développer la présence en ligne de l'organisation", details: [
-      "Participer à la valorisation de l'image de l'organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques",
-      "Référencer les services en ligne de l'organisation et mesurer leur visibilité",
-      "Participer à l'évolution d'un site Web exploitant les données de l'organisation" ] },
-    { id: "mode-projet", intitule: "Travailler en mode projet", details: [
-      "Analyser les objectifs et les modalités d'organisation d'un projet",
-      "Planifier les activités",
-      "Évaluer les indicateurs de suivi d'un projet et analyser les écarts" ] },
-    { id: "mise-a-disposition", intitule: "Mettre à disposition des utilisateurs un service informatique", details: [
-      "Réaliser les tests d'intégration et d'acceptation d'un service",
-      "Déployer un service",
-      "Accompagner les utilisateurs dans la mise en place d'un service" ] },
-    { id: "developpement-pro", intitule: "Organiser son développement professionnel", details: [
-      "Mettre en place son environnement d'apprentissage personnel",
-      "Mettre en œuvre des outils et stratégies de veille informationnelle",
-      "Gérer son identité professionnelle",
-      "Développer son projet professionnel" ] },
+    {
+      id: "patrimoine",
+      intitule: "Gérer le patrimoine informatique",
+      details: [
+        "Recenser et identifier les ressources numériques",
+        "Exploiter des référentiels, normes et standards adoptés par le prestataire informatique",
+        "Mettre en place et vérifier les niveaux d'habilitation associés à un service",
+        "Vérifier les conditions de la continuité d'un service informatique",
+        "Gérer des sauvegardes",
+        "Vérifier le respect des règles d'utilisation des ressources numériques",
+      ],
+    },
+    {
+      id: "incidents",
+      intitule:
+        "Répondre aux incidents et aux demandes d'assistance et d'évolution",
+      details: [
+        "Collecter, suivre et orienter des demandes",
+        "Traiter des demandes concernant les services réseau et système, applicatifs",
+        "Traiter des demandes concernant les applications",
+      ],
+    },
+    {
+      id: "presence-en-ligne",
+      intitule: "Développer la présence en ligne de l'organisation",
+      details: [
+        "Participer à la valorisation de l'image de l'organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques",
+        "Référencer les services en ligne de l'organisation et mesurer leur visibilité",
+        "Participer à l'évolution d'un site Web exploitant les données de l'organisation",
+      ],
+    },
+    {
+      id: "mode-projet",
+      intitule: "Travailler en mode projet",
+      details: [
+        "Analyser les objectifs et les modalités d'organisation d'un projet",
+        "Planifier les activités",
+        "Évaluer les indicateurs de suivi d'un projet et analyser les écarts",
+      ],
+    },
+    {
+      id: "mise-a-disposition",
+      intitule: "Mettre à disposition des utilisateurs un service informatique",
+      details: [
+        "Réaliser les tests d'intégration et d'acceptation d'un service",
+        "Déployer un service",
+        "Accompagner les utilisateurs dans la mise en place d'un service",
+      ],
+    },
+    {
+      id: "developpement-pro",
+      intitule: "Organiser son développement professionnel",
+      details: [
+        "Mettre en place son environnement d'apprentissage personnel",
+        "Mettre en œuvre des outils et stratégies de veille informationnelle",
+        "Gérer son identité professionnelle",
+        "Développer son projet professionnel",
+      ],
+    },
   ],
 
   /* ---------- Réalisations ----------
@@ -99,28 +152,74 @@ const DONNEES = {
     {
       id: "boite-a-idees-annuaire",
       titre: "Boîte à idées et annuaire Active Directory sur l'intranet",
-      resume: "Ajout de deux fonctionnalités à l'intranet d'Alsymex : une boîte à idées qui reconnaît automatiquement l'utilisateur Windows, et un annuaire qui interroge l'Active Directory.",
+      resume:
+        "Ajout de deux fonctionnalités à l'intranet d'Alsymex : une boîte à idées qui reconnaît automatiquement l'utilisateur Windows, et un annuaire qui interroge l'Active Directory.",
       organisation: "Alsymex",
       periode: "stage-1",
       domaine: "developpement",
       date: "2026-06",
       dates: "Juin 2026",
-      technologies: ["PHP", "MVC", "PDO", "MySQL", "Active Directory", "LDAP", "HTML", "CSS", "JavaScript", "Script batch", "Caddy"],
+      technologies: [
+        "PHP",
+        "MVC",
+        "PDO",
+        "MySQL",
+        "Active Directory",
+        "LDAP",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Script batch",
+        "Caddy",
+      ],
       competences: ["incidents", "presence-en-ligne"],
       e6: false,
       liens: [],
       images: [
-        { src: "images/boite-a-idees/01-accueil-intranet.jpg", legende: "Page d'accueil de l'intranet, avec l'accès à la boîte à idées en bas à droite" },
-        { src: "images/boite-a-idees/02-formulaire.jpg", legende: "Formulaire de la boîte à idées : le prénom est récupéré automatiquement" },
-        { src: "images/boite-a-idees/03-v1-annuaire.jpg", legende: "Première version : annuaire et boîte à idées réunis dans une même interface" },
-        { src: "images/boite-a-idees/04-v1-recherche.jpg", legende: "Première version : recherche d'une personne dans l'annuaire" },
-        { src: "images/boite-a-idees/05-v1-boite-a-idees.jpg", legende: "Première version : onglet Boîte à idées" },
-        { src: "images/boite-a-idees/06-accueil-final.jpg", legende: "Version finale : l'annuaire s'ouvre depuis son icône sur la page d'accueil" },
-        { src: "images/boite-a-idees/07-annuaire-modale.jpg", legende: "Version finale : l'annuaire en fenêtre modale" },
-        { src: "images/boite-a-idees/08-annuaire-resultat.jpg", legende: "Résultat d'une recherche dans l'Active Directory" },
+        {
+          src: "images/boite-a-idees/01-accueil-intranet.jpg",
+          legende:
+            "Page d'accueil de l'intranet, avec l'accès à la boîte à idées en bas à droite",
+        },
+        {
+          src: "images/boite-a-idees/02-formulaire.jpg",
+          legende:
+            "Formulaire de la boîte à idées : le prénom est récupéré automatiquement",
+        },
+        {
+          src: "images/boite-a-idees/03-v1-annuaire.jpg",
+          legende:
+            "Première version : annuaire et boîte à idées réunis dans une même interface",
+        },
+        {
+          src: "images/boite-a-idees/04-v1-recherche.jpg",
+          legende:
+            "Première version : recherche d'une personne dans l'annuaire",
+        },
+        {
+          src: "images/boite-a-idees/05-v1-boite-a-idees.jpg",
+          legende: "Première version : onglet Boîte à idées",
+        },
+        {
+          src: "images/boite-a-idees/06-accueil-final.jpg",
+          legende:
+            "Version finale : l'annuaire s'ouvre depuis son icône sur la page d'accueil",
+        },
+        {
+          src: "images/boite-a-idees/07-annuaire-modale.jpg",
+          legende: "Version finale : l'annuaire en fenêtre modale",
+        },
+        {
+          src: "images/boite-a-idees/08-annuaire-resultat.jpg",
+          legende: "Résultat d'une recherche dans l'Active Directory",
+        },
       ],
       documents: [
-        { nom: "Documentation complète du projet", url: "documents/boite-a-idees-annuaire-alsymex.pdf", type: "PDF" },
+        {
+          nom: "Documentation complète du projet",
+          url: "documents/boite-a-idees-annuaire-alsymex.pdf",
+          type: "PDF",
+        },
       ],
       texte: `
         <h2>Contexte</h2>
@@ -197,8 +296,10 @@ const DONNEES = {
     },
     {
       id: "theme-ete-2026",
-      titre: "Thème « Summer 2026 » interactif pour la page d'accueil de l'intranet",
-      resume: "Création du thème estival de la page d'accueil d'Alsymex : une illustration pleine de références à l'été, avec des zones cliquables qui ouvrent une fenêtre d'information, parfois en musique.",
+      titre:
+        "Thème « Summer 2026 » interactif pour la page d'accueil de l'intranet",
+      resume:
+        "Création du thème estival de la page d'accueil d'Alsymex : une illustration pleine de références à l'été, avec des zones cliquables qui ouvrent une fenêtre d'information, parfois en musique.",
       organisation: "Alsymex",
       periode: "stage-1",
       domaine: "web",
@@ -209,12 +310,28 @@ const DONNEES = {
       e6: false,
       liens: [],
       images: [
-        { src: "images/theme-ete/01-fond-ete.jpg", legende: "L'illustration de fond du thème, remplie de références à l'été" },
-        { src: "images/theme-ete/02-zones-cliquables.jpg", legende: "Les zones cliquables, laissées visibles en rouge pendant le développement" },
-        { src: "images/theme-ete/03-popup.jpg", legende: "La fenêtre d'information en verre dépoli après un clic sur une référence" },
+        {
+          src: "images/theme-ete/01-fond-ete.jpg",
+          legende:
+            "L'illustration de fond du thème, remplie de références à l'été",
+        },
+        {
+          src: "images/theme-ete/02-zones-cliquables.jpg",
+          legende:
+            "Les zones cliquables, laissées visibles en rouge pendant le développement",
+        },
+        {
+          src: "images/theme-ete/03-popup.jpg",
+          legende:
+            "La fenêtre d'information en verre dépoli après un clic sur une référence",
+        },
       ],
       documents: [
-        { nom: "Documentation du thème Summer 2026 (démarche et code)", url: "documents/theme-ete-2026/index.html", type: "page web" },
+        {
+          nom: "Documentation du thème Summer 2026 (démarche et code)",
+          url: "documents/theme-ete-2026/index.html",
+          type: "page web",
+        },
       ],
       texte: `
         <h2>Contexte</h2>
@@ -271,30 +388,82 @@ const DONNEES = {
     {
       id: "album-photo-m2l",
       titre: "Album photo en ligne pour la Maison des Ligues (M2L)",
-      resume: "Application web PHP en MVC qui permet aux associations sportives de la M2L de publier des photos par album, de les commenter et de les modérer selon trois niveaux d'accès.",
-      organisation: "Maison des Ligues de Lorraine (contexte fictif du BTS SIO)",
+      resume:
+        "Application web PHP en MVC qui permet aux associations sportives de la M2L de publier des photos par album, de les commenter et de les modérer selon trois niveaux d'accès.",
+      organisation:
+        "Maison des Ligues de Lorraine (contexte fictif du BTS SIO)",
       periode: "formation",
       domaine: "developpement",
       date: "2026-11",
       dates: "Novembre 2026",
-      technologies: ["PHP 8", "MVC", "PDO", "MySQL", "HTML", "CSS", "Git", "GitHub"],
+      technologies: [
+        "PHP 8",
+        "MVC",
+        "PDO",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "Git",
+        "GitHub",
+      ],
       competences: ["patrimoine", "mise-a-disposition"],
       e6: false,
       liens: [],
       images: [
-        { src: "images/album-m2l/01-galerie-publique.jpg", legende: "Galerie publique : les photos classées par album sportif, avec des onglets pour changer d'album" },
-        { src: "images/album-m2l/00-mcd.jpg", legende: "Modèle conceptuel de données (MCD) : utilisateur, page, photo et commentaire" },
-        { src: "images/album-m2l/00-mld.jpg", legende: "Modèle logique de données (MLD)" },
-        { src: "images/album-m2l/02-connexion.jpg", legende: "Formulaire de connexion" },
-        { src: "images/album-m2l/03-inscription.jpg", legende: "Formulaire d'inscription : un nouveau compte reçoit le rôle membre" },
-        { src: "images/album-m2l/09-ajout-photo.jpg", legende: "Ajout d'une photo : JPG, PNG ou WEBP, 5 Mo maximum" },
-        { src: "images/album-m2l/04-detail-photo-visiteur.jpg", legende: "Visiteur : il lit la photo et les commentaires, mais doit se connecter pour commenter" },
-        { src: "images/album-m2l/05-detail-photo-membre.jpg", legende: "Membre : il peut commenter et demander la suppression de sa propre photo" },
-        { src: "images/album-m2l/07-detail-commentaires-admin.jpg", legende: "Administrateur : suppression immédiate et modération des commentaires" },
-        { src: "images/album-m2l/08-administration-albums.jpg", legende: "Administration : création, modification et suppression des albums vides" },
+        {
+          src: "images/album-m2l/01-galerie-publique.jpg",
+          legende:
+            "Galerie publique : les photos classées par album sportif, avec des onglets pour changer d'album",
+        },
+        {
+          src: "images/album-m2l/00-mcd.jpg",
+          legende:
+            "Modèle conceptuel de données (MCD) : utilisateur, page, photo et commentaire",
+        },
+        {
+          src: "images/album-m2l/00-mld.jpg",
+          legende: "Modèle logique de données (MLD)",
+        },
+        {
+          src: "images/album-m2l/02-connexion.jpg",
+          legende: "Formulaire de connexion",
+        },
+        {
+          src: "images/album-m2l/03-inscription.jpg",
+          legende:
+            "Formulaire d'inscription : un nouveau compte reçoit le rôle membre",
+        },
+        {
+          src: "images/album-m2l/09-ajout-photo.jpg",
+          legende: "Ajout d'une photo : JPG, PNG ou WEBP, 5 Mo maximum",
+        },
+        {
+          src: "images/album-m2l/04-detail-photo-visiteur.jpg",
+          legende:
+            "Visiteur : il lit la photo et les commentaires, mais doit se connecter pour commenter",
+        },
+        {
+          src: "images/album-m2l/05-detail-photo-membre.jpg",
+          legende:
+            "Membre : il peut commenter et demander la suppression de sa propre photo",
+        },
+        {
+          src: "images/album-m2l/07-detail-commentaires-admin.jpg",
+          legende:
+            "Administrateur : suppression immédiate et modération des commentaires",
+        },
+        {
+          src: "images/album-m2l/08-administration-albums.jpg",
+          legende:
+            "Administration : création, modification et suppression des albums vides",
+        },
       ],
       documents: [
-        { nom: "Documentation technique complète, avec le plan de tests", url: "documents/album-photo-m2l/index.html", type: "page web" },
+        {
+          nom: "Documentation technique complète, avec le plan de tests",
+          url: "documents/album-photo-m2l/index.html",
+          type: "page web",
+        },
       ],
       texte: `
         <h2>Contexte</h2>
@@ -364,7 +533,8 @@ const DONNEES = {
     {
       id: "portfolio",
       titre: "Mon portfolio en HTML et JavaScript",
-      resume: "Conception et publication de ce site sur GitHub Pages, en HTML, CSS et JavaScript, sans outil de construction.",
+      resume:
+        "Conception et publication de ce site sur GitHub Pages, en HTML, CSS et JavaScript, sans outil de construction.",
       organisation: "Projet personnel, épreuve E5",
       periode: "formation",
       domaine: "web",
@@ -408,7 +578,8 @@ const DONNEES = {
 
   /* ---------- Stages ---------- */
   stages: {
-    introduction: "Mes expériences en entreprise pendant le BTS SIO : l'organisme d'accueil, les missions confiées, les difficultés rencontrées et ce que j'en retiens.",
+    introduction:
+      "Mes expériences en entreprise pendant le BTS SIO : l'organisme d'accueil, les missions confiées, les difficultés rencontrées et ce que j'en retiens.",
     texte: `
       <h2>Stage de 1re année : Alsymex</h2>
       <p>Stage de développeur web effectué en juin 2026 (6 semaines).</p>
@@ -477,35 +648,92 @@ const DONNEES = {
 
   /* ---------- CV ---------- */
   cv: {
-    profil: "Étudiant en BTS SIO passionné par l'informatique et le développement web. J'aime apprendre de nouvelles technologies, travailler en équipe et mener des projets concrets.",
+    profil:
+      "Étudiant en BTS SIO passionné par l'informatique et le développement web. J'aime apprendre de nouvelles technologies, travailler en équipe et mener des projets concrets.",
     experiences: [
-      { dates: "Janvier – février 2027", poste: "Stage de 2e année de BTS SIO", lieu: "Du 4 janvier au 6 février 2027 (5 semaines)", precision: "Entreprise d'accueil présentée à l'issue du stage", missions: [] },
-      { dates: "Juin 2025 et juin 2026", poste: "Stage de développeur web", lieu: "Alsymex", precision: "Deux stages de 6 semaines", missions: [] },
-      { dates: "Depuis février 2026", poste: "Réserviste opérationnel", lieu: "Armée de Terre", precision: "Contrat de 3 ans",
-        missions: ["Formation militaire initiale du réserviste (FGIR)"] },
-      { dates: "2024", poste: "Serveur et préparateur de desserts", lieu: "Terrasse Gourmande", precision: "",
-        missions: ["Service en salle", "Préparation des desserts", "Accueil des clients"] },
+      {
+        dates: "Janvier – février 2027",
+        poste: "Stage de 2e année de BTS SIO",
+        lieu: "Du 4 janvier au 6 février 2027 (5 semaines)",
+        precision: "Entreprise d'accueil présentée à l'issue du stage",
+        missions: [],
+      },
+      {
+        dates: "Juin 2025 et juin 2026",
+        poste: "Stage de développeur web",
+        lieu: "Alsymex",
+        precision: "Deux stages de 6 semaines",
+        missions: [],
+      },
+      {
+        dates: "Depuis février 2026",
+        poste: "Réserviste opérationnel",
+        lieu: "Armée de Terre",
+        precision: "Contrat de 3 ans",
+        missions: ["Formation militaire initiale du réserviste (FGIR)"],
+      },
+      {
+        dates: "2024",
+        poste: "Serveur et préparateur de desserts",
+        lieu: "Terrasse Gourmande",
+        precision: "",
+        missions: [
+          "Service en salle",
+          "Préparation des desserts",
+          "Accueil des clients",
+        ],
+      },
     ],
     formations: [
-      { dates: "2025 – 2027", diplome: "BTS SIO – Services informatiques aux organisations, option SLAM (en cours)", lieu: "" },
-      { dates: "2024 – 2025", diplome: "BTS CIEL – Cybersécurité, informatique et réseaux, électronique", lieu: "" },
-      { dates: "2024", diplome: "Baccalauréat STI2D, spécialité SIN", lieu: "" },
-      { dates: "2021", diplome: "Diplôme national du brevet, mention Très bien", lieu: "" },
+      {
+        dates: "2025 – 2027",
+        diplome:
+          "BTS SIO – Services informatiques aux organisations, option SLAM (en cours)",
+        lieu: "",
+      },
+      {
+        dates: "2024 – 2025",
+        diplome:
+          "BTS CIEL – Cybersécurité, informatique et réseaux, électronique",
+        lieu: "",
+      },
+      {
+        dates: "2024",
+        diplome: "Baccalauréat STI2D, spécialité SIN",
+        lieu: "",
+      },
+      {
+        dates: "2021",
+        diplome: "Diplôme national du brevet, mention Très bien",
+        lieu: "",
+      },
     ],
     competences: [
-      { domaine: "Développement", texte: "HTML, CSS, JavaScript, PHP, Java, SQL. AJAX en cours d'apprentissage." },
+      {
+        domaine: "Développement",
+        texte:
+          "HTML, CSS, JavaScript, PHP, Java, SQL. AJAX en cours d'apprentissage.",
+      },
       { domaine: "Systèmes", texte: "Windows, Linux, Active Directory, LDAP." },
-      { domaine: "Outils", texte: "GitHub, Visual Studio Code, XAMPP, WAMP, phpMyAdmin." },
+      {
+        domaine: "Outils",
+        texte: "GitHub, Visual Studio Code, XAMPP, WAMP, phpMyAdmin.",
+      },
     ],
     langues: ["Français : langue maternelle", "Anglais : niveau intermédiaire"],
     savoir_etre: ["Esprit d'équipe", "Polyvalence"],
-    centres_interet: ["Hockey sur roller (vice-champion de France)", "Informatique et développement", "Automobile"],
+    centres_interet: [
+      "Hockey sur roller (vice-champion de France)",
+      "Informatique et développement",
+      "Automobile",
+    ],
     permis: "Permis B",
   },
 
   /* ---------- Page BTS SIO ---------- */
   bts: {
-    introduction: "Le BTS Services informatiques aux organisations forme en deux ans des techniciens supérieurs en informatique, capables de répondre aux besoins numériques d'une entreprise, d'une association ou d'une administration.",
+    introduction:
+      "Le BTS Services informatiques aux organisations forme en deux ans des techniciens supérieurs en informatique, capables de répondre aux besoins numériques d'une entreprise, d'une association ou d'une administration.",
     texte: `
       <h2>Une formation, deux options</h2>
       <p>Le premier semestre est commun à tous les étudiants. Chacun choisit ensuite une option :</p>
@@ -547,7 +775,8 @@ const DONNEES = {
 
   /* ---------- Développement professionnel (compétence 6 du bloc 1) ---------- */
   developpement_pro: {
-    introduction: "Comment je me forme, comment je gère mon identité professionnelle et comment je construis mon projet professionnel.",
+    introduction:
+      "Comment je me forme, comment je gère mon identité professionnelle et comment je construis mon projet professionnel.",
     texte: `
       <h2>Mon projet professionnel</h2>
       <p>Après le BTS SIO, je veux poursuivre mes études en bac +3, puis peut-être en
@@ -586,6 +815,7 @@ const DONNEES = {
 
   /* ---------- Contact ---------- */
   contact: {
-    introduction: "Pour une proposition de stage, une question sur une réalisation ou un échange sur mon parcours, le plus simple est de m'écrire.",
+    introduction:
+      "Pour une proposition de stage, une question sur une réalisation ou un échange sur mon parcours, le plus simple est de m'écrire.",
   },
 };
